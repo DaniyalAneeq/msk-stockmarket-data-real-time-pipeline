@@ -1,0 +1,29 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": [
+          "arn:aws:iam::<ACCOUNT-ID>:role/msk-connect-role",
+          "arn:aws:iam::<ACCOUNT-ID>:role/ec2-msk-role"
+        ]
+      },
+      "Action": [
+        "kafka-cluster:Connect",
+        "kafka-cluster:AlterCluster",
+        "kafka-cluster:DescribeCluster",
+        "kafka-cluster:*Topic*",
+        "kafka-cluster:WriteData",
+        "kafka-cluster:ReadData",
+        "kafka-cluster:AlterGroup",
+        "kafka-cluster:DescribeGroup"
+      ],
+      "Resource": [
+        "arn:aws:kafka:us-east-1:<ACCOUNT-ID>:cluster/kafka-msk-cluster/*",
+        "arn:aws:kafka:us-east-1:<ACCOUNT-ID>:topic/kafka-msk-cluster/*/*",
+        "arn:aws:kafka:us-east-1:<ACCOUNT-ID>:group/kafka-msk-cluster/*/*"
+      ]
+    }
+  ]
+}
